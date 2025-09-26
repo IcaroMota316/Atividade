@@ -1,0 +1,12 @@
+{% extends "reserva/base.html" %}
+{% block title %}Editar Perfil{% endblock %}
+{% block content %}
+<h1>Editar Perfil</h1>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ user_form.as_p }}
+    {{ perfil_form.as_p }}
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a href="{% url 'reserva:perfil' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

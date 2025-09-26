@@ -1,0 +1,23 @@
+<!-- reserva/templates/reserva/consultar_reservas.html -->
+{% extends 'reserva/base.html' %}
+
+{% block title %}Minhas Reservas{% endblock %}
+
+{% block content %}
+<h1>Minhas Reservas</h1>
+
+{% if reservas %}
+    <ul>
+        {% for reserva in reservas %}
+            <li>
+                Quarto: {{ reserva.quarto.numero }} - {{ reserva.quarto.tipo }}<br>
+                Check-in: {{ reserva.data_checkin }}<br>
+                Check-out: {{ reserva.data_checkout }}<br>
+                Reservado em: {{ reserva.data_reserva }}
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Você ainda não fez nenhuma reserva.</p>
+{% endif %}
+{% endblock %}

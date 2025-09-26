@@ -1,0 +1,14 @@
+<!-- reserva/templates/reserva/fazer_reserva.html -->
+{% extends 'reserva/base.html' %}
+
+{% block title %}Fazer Reserva{% endblock %}
+
+{% block content %}
+<h1>Fazer Reserva</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Reservar</button>
+</form>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "reserva/base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>Bem-vindo, {{ user.first_name|default:user.username }}!</h1>
+<p>Essa é a página inicial do seu sistema de reservas.</p>
+<a href="{% url 'reserva:fazer_reserva' %}" class="btn btn-primary">Fazer Reserva</a>
+<a href="{% url 'reserva:consultar_reservas' %}" class="btn btn-secondary">Minhas Reservas</a>
+{% endblock %}

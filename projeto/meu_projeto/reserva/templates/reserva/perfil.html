@@ -1,0 +1,16 @@
+{% extends "reserva/base.html" %}
+{% block title %}Meu Perfil{% endblock %}
+{% block content %}
+<h1>Meu Perfil</h1>
+{% if perfil.foto %}
+<img src="{{ perfil.foto.url }}" alt="Foto de perfil" width="150" class="rounded-circle">
+{% else %}
+<p><i>Sem foto de perfil</i></p>
+{% endif %}
+<ul>
+    <li>Nome: {{ user.first_name }} {{ user.last_name }}</li>
+    <li>Email: {{ user.email }}</li>
+    <li>Telefone: {{ perfil.telefone }}</li>
+</ul>
+<a href="{% url 'reserva:perfil_edit' %}" class="btn btn-warning">Editar Perfil</a>
+{% endblock %}
